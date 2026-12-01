@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Groupe X-Zone Transport et Logistique Inc. — Solutions de transport et logistique à Montréal.">
+  <title>Groupe X-Zone Transport et Logistique Inc.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-x">X</span><span class="logo-zone">ZONE</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home"     class="nav-link" data-fr="Accueil"      data-en="Home">Accueil</a></li>
+        <li><a href="#gallery"  class="nav-link" data-fr="Notre Flotte" data-en="Our Fleet">Notre Flotte</a></li>
+        <li><a href="#about"    class="nav-link" data-fr="À propos"     data-en="About">À propos</a></li>
+        <li><a href="#services" class="nav-link" data-fr="Services"     data-en="Services">Services</a></li>
+        <li><a href="#contact"  class="nav-link" data-fr="Contact"      data-en="Contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button id="lang-fr" class="lang-btn active" onclick="setLanguage('fr')">FR</button>
+          <span class="lang-sep">|</span>
+          <button id="lang-en" class="lang-btn"        onclick="setLanguage('en')">EN</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo-mark">
+        <span class="hero-x">X</span><span class="hero-zone">ZONE</span>
+      </div>
+      <h1 class="hero-company" data-fr="GROUPE X-ZONE TRANSPORT ET LOGISTIQUE INC." data-en="X-ZONE TRANSPORT AND LOGISTIC GROUP INC.">
+        GROUPE X-ZONE TRANSPORT ET LOGISTIQUE INC.
+      </h1>
+      <p class="hero-tagline" data-fr="Au-delà de chaque destination." data-en="Beyond Every Destination.">
+        Au-delà de chaque destination.
+      </p>
+      <div class="hero-badges">
+        <div class="hero-badge"><i class="fas fa-truck"></i><span data-fr="Transport Routier" data-en="Road Transport">Transport Routier</span></div>
+        <div class="hero-badge-sep"></div>
+        <div class="hero-badge"><i class="fas fa-globe"></i><span data-fr="Logistique" data-en="Logistics">Logistique</span></div>
+        <div class="hero-badge-sep"></div>
+        <div class="hero-badge"><i class="fas fa-box-open"></i><span data-fr="Distribution" data-en="Distribution">Distribution</span></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-red" data-fr="Contactez-nous" data-en="Contact Us">Contactez-nous</a>
+        <a href="#about"   class="btn btn-outline" data-fr="En savoir plus" data-en="Learn More">En savoir plus</a>
+      </div>
+    </div>
+    <a href="#gallery" class="hero-scroll" aria-label="Scroll down">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       GALLERY / SLIDER
+       Replace picsum.photos URLs with your real photos:
+         - Trucks: Mercedes Sprinter, Chevrolet, GMC, Ford
+         - Driver portraits & action shots
+         - Team / employee photos
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="gallery" class="gallery-section">
+    <div class="container section-header">
+      <span class="eyebrow" data-fr="Flotte & Équipe" data-en="Fleet & Team">Flotte & Équipe</span>
+      <h2 class="section-title" data-fr="Notre Flotte &amp; Notre Équipe" data-en="Our Fleet &amp; Our Team">Notre Flotte &amp; Notre Équipe</h2>
+      <p class="section-sub" data-fr="Des véhicules modernes conduits par des professionnels dévoués." data-en="Modern vehicles driven by dedicated professionals.">Des véhicules modernes conduits par des professionnels dévoués.</p>
+    </div>
+    <div class="slider-wrapper">
+      <div class="slider" id="slider">
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/4620555/pexels-photo-4620555.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Flotte de fourgonnettes blanches" loading="lazy">
+          <div class="slide-caption"><span data-fr="Flotte Mercedes Sprinter" data-en="Mercedes Sprinter Fleet">Flotte Mercedes Sprinter</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6169129/pexels-photo-6169129.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Chauffeur professionnel" loading="lazy">
+          <div class="slide-caption"><span data-fr="Nos chauffeurs professionnels" data-en="Our Professional Drivers">Nos chauffeurs professionnels</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6169670/pexels-photo-6169670.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Chargement de marchandises" loading="lazy">
+          <div class="slide-caption"><span data-fr="Chargement &amp; livraison" data-en="Loading &amp; Delivery">Chargement &amp; livraison</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/5025635/pexels-photo-5025635.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Notre équipe" loading="lazy">
+          <div class="slide-caption"><span data-fr="Notre équipe dédiée" data-en="Our Dedicated Team">Notre équipe dédiée</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/33623771/pexels-photo-33623771.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Flotte de véhicules" loading="lazy">
+          <div class="slide-caption"><span data-fr="Notre flotte de véhicules" data-en="Our Vehicle Fleet">Notre flotte de véhicules</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6407553/pexels-photo-6407553.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Fourgonnette chargée" loading="lazy">
+          <div class="slide-caption"><span data-fr="Chargement &amp; manutention" data-en="Loading &amp; Handling">Chargement &amp; manutention</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6407376/pexels-photo-6407376.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Fourgonnette de livraison" loading="lazy">
+          <div class="slide-caption"><span data-fr="Nos employés certifiés" data-en="Our Certified Staff">Nos employés certifiés</span></div>
+        </div>
+
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/10874956/pexels-photo-10874956.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Fourgonnette à Montréal" loading="lazy">
+          <div class="slide-caption"><span data-fr="Basé à Montréal, Québec" data-en="Based in Montreal, Quebec">Basé à Montréal, Québec</span></div>
+        </div>
+
+      </div><!-- .slider -->
+
+      <button class="slider-btn prev" id="prevBtn" aria-label="Précédent">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="slider-btn next" id="nextBtn" aria-label="Suivant">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-text">
+          <span class="eyebrow left" data-fr="À propos de nous" data-en="About Us">À propos de nous</span>
+          <h2 class="section-title left" data-fr="Qui sommes-nous ?" data-en="Who Are We?">Qui sommes-nous ?</h2>
+
+          <p class="about-desc" data-fr="Fondé à Montréal par un groupe d'entrepreneurs visionnaires, le Groupe X-Zone Transport et Logistique Inc. s'engage à offrir des solutions de transport et de logistique sur mesure pour répondre aux besoins variés de notre clientèle." data-en="Founded in Montreal by a group of visionary entrepreneurs, X-Zone Transport and Logistic Group Inc. is committed to providing tailored transport and logistics solutions to meet the diverse needs of our clients.">
+            Fondé à Montréal par un groupe d'entrepreneurs visionnaires, le Groupe X-Zone Transport et Logistique Inc. s'engage à offrir des solutions de transport et de logistique sur mesure pour répondre aux besoins variés de notre clientèle.
+          </p>
+          <p class="about-desc" data-fr="Nous assurons le transport de marchandises, de matériaux et bien plus encore — avec efficacité, ponctualité et fiabilité. Nos véhicules sont entièrement assurés, tout comme nos chauffeurs qualifiés et professionnels." data-en="We handle the transportation of goods, materials, and much more — with efficiency, punctuality, and reliability. Our vehicles are fully insured, as are our qualified, professional drivers.">
+            Nous assurons le transport de marchandises, de matériaux et bien plus encore — avec efficacité, ponctualité et fiabilité. Nos véhicules sont entièrement assurés, tout comme nos chauffeurs qualifiés et professionnels.
+          </p>
+
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+              <div>
+                <strong data-fr="Véhicules & Chauffeurs assurés" data-en="Insured Vehicles & Drivers">Véhicules & Chauffeurs assurés</strong>
+                <p data-fr="Protection complète pour votre tranquillité d'esprit" data-en="Full coverage for your peace of mind">Protection complète pour votre tranquillité d'esprit</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <strong data-fr="Basé à Montréal" data-en="Based in Montreal">Basé à Montréal</strong>
+                <p data-fr="Connaissance approfondie de la région métropolitaine" data-en="Deep knowledge of the Greater Montreal region">Connaissance approfondie de la région métropolitaine</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+              <div>
+                <strong data-fr="Solutions personnalisées" data-en="Custom Solutions">Solutions personnalisées</strong>
+                <p data-fr="Adaptées aux besoins spécifiques de chaque client" data-en="Tailored to each client's specific needs">Adaptées aux besoins spécifiques de chaque client</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <strong data-fr="Ponctualité garantie" data-en="Punctuality Guaranteed">Ponctualité garantie</strong>
+                <p data-fr="Votre cargaison livrée à temps, à chaque fois" data-en="Your cargo delivered on time, every time">Votre cargaison livrée à temps, à chaque fois</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-red" style="margin-top:40px;" data-fr="Obtenez un devis" data-en="Get a Quote">Obtenez un devis</a>
+        </div>
+
+        <div class="about-visual">
+          <div class="about-img-wrap">
+            <img src="https://images.pexels.com/photos/7464392/pexels-photo-7464392.jpeg?auto=compress&cs=tinysrgb&w=900" alt="X-Zone Transport" loading="lazy">
+            <div class="about-badge">
+              <div class="ab-x">X</div>
+              <div>
+                <strong data-fr="Experts en Transport" data-en="Transport Experts">Experts en Transport</strong>
+                <span>Montréal, QC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SERVICES
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <span class="eyebrow" data-fr="Nos expertises" data-en="Our Expertise">Nos expertises</span>
+      <h2 class="section-title" data-fr="Nos Services" data-en="Our Services">Nos Services</h2>
+      <p class="section-sub" data-fr="Des solutions complètes adaptées à chaque besoin." data-en="Complete solutions tailored to every need.">Des solutions complètes adaptées à chaque besoin.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-truck"></i></div>
+          <h3 data-fr="Transport Routier" data-en="Road Transport">Transport Routier</h3>
+          <p data-fr="Transport de marchandises et de matériaux par camion à travers la région métropolitaine de Montréal et au-delà. Flotte diverse incluant Mercedes Sprinter, Chevrolet, GMC et Ford." data-en="Freight and material transport by truck across the Greater Montreal area and beyond. Diverse fleet including Mercedes Sprinter, Chevrolet, GMC, and Ford.">
+            Transport de marchandises et de matériaux par camion à travers la région métropolitaine de Montréal et au-delà. Flotte diverse incluant Mercedes Sprinter, Chevrolet, GMC et Ford.
+          </p>
+        </div>
+        <div class="service-card featured">
+          <div class="service-icon"><i class="fas fa-globe-americas"></i></div>
+          <h3 data-fr="Logistique" data-en="Logistics">Logistique</h3>
+          <p data-fr="Solutions logistiques complètes et personnalisées, adaptées aux besoins spécifiques de chaque client. Planification, coordination et suivi de bout en bout." data-en="Comprehensive and customized logistics solutions tailored to each client's specific needs. End-to-end planning, coordination, and tracking.">
+            Solutions logistiques complètes et personnalisées, adaptées aux besoins spécifiques de chaque client. Planification, coordination et suivi de bout en bout.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-box-open"></i></div>
+          <h3 data-fr="Distribution" data-en="Distribution">Distribution</h3>
+          <p data-fr="Services de distribution efficaces garantissant que vos produits atteignent leur destination dans les meilleurs délais. Fiabilité et ponctualité garanties." data-en="Efficient distribution services ensuring your products reach their destination in the best timeframes. Reliability and punctuality guaranteed.">
+            Services de distribution efficaces garantissant que vos produits atteignent leur destination dans les meilleurs délais. Fiabilité et ponctualité garanties.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       WHY CHOOSE US
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="why-section">
+    <div class="container">
+      <h2 class="section-title" data-fr="Pourquoi nous choisir ?" data-en="Why Choose Us?">Pourquoi nous choisir ?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-shield-halved"></i>
+          <h4 data-fr="Flotte Assurée" data-en="Insured Fleet">Flotte Assurée</h4>
+          <p data-fr="Tous nos véhicules sont entièrement couverts." data-en="All our vehicles are fully insured.">Tous nos véhicules sont entièrement couverts.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-id-badge"></i>
+          <h4 data-fr="Chauffeurs Certifiés" data-en="Certified Drivers">Chauffeurs Certifiés</h4>
+          <p data-fr="Qualifiés, assurés et professionnels." data-en="Qualified, insured and professional.">Qualifiés, assurés et professionnels.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-city"></i>
+          <h4 data-fr="Ancrage Montréalais" data-en="Montreal-Based">Ancrage Montréalais</h4>
+          <p data-fr="Expertise locale pour des services efficaces." data-en="Local expertise for efficient services.">Expertise locale pour des services efficaces.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-headset"></i>
+          <h4 data-fr="Service Client" data-en="Client Support">Service Client</h4>
+          <p data-fr="Disponibles pour répondre à toutes vos questions." data-en="Available to answer all your questions.">Disponibles pour répondre à toutes vos questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <span class="eyebrow" data-fr="Parlons-nous" data-en="Let's Talk">Parlons-nous</span>
+      <h2 class="section-title" data-fr="Contactez-nous" data-en="Contact Us">Contactez-nous</h2>
+      <p class="section-sub" data-fr="Prêt à travailler ensemble ? Nous sommes là pour vous." data-en="Ready to work together? We're here for you.">Prêt à travailler ensemble ? Nous sommes là pour vous.</p>
+
+      <div class="contact-grid">
+
+        <div class="contact-info-col">
+          <a href="tel:+15146198155" class="contact-card">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4 data-fr="Téléphone" data-en="Phone">Téléphone</h4>
+              <span>+1 (514) 619-8155</span>
+            </div>
+          </a>
+          <a href="mailto:darkey7@outlook.com" class="contact-card">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4 data-fr="Courriel" data-en="Email">Courriel</h4>
+              <span>darkey7@outlook.com</span>
+            </div>
+          </a>
+          <div class="contact-card no-hover">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4 data-fr="Ville" data-en="City">Ville</h4>
+              <span>Montréal, Québec, Canada</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <h3 data-fr="Envoyez-nous un message" data-en="Send Us a Message">Envoyez-nous un message</h3>
+          <!-- To activate: connect this form to Formspree or any backend -->
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
+                <input type="text" name="name" placeholder="Jean Dupont" required>
+              </div>
+              <div class="form-group">
+                <label data-fr="Courriel" data-en="Email">Courriel</label>
+                <input type="email" name="email" placeholder="jean@exemple.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label>
+              <input type="tel" name="phone" placeholder="+1 (514) 000-0000">
+            </div>
+            <div class="form-group">
+              <label data-fr="Message" data-en="Message">Message</label>
+              <textarea name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-red" id="form-submit" data-fr="Envoyer le message" data-en="Send Message">Envoyer le message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-x">X</span><span class="logo-zone">ZONE</span></div>
+          <p class="footer-company-name" data-fr="Groupe X-Zone Transport et Logistique Inc." data-en="X-Zone Transport and Logistic Group Inc.">Groupe X-Zone Transport et Logistique Inc.</p>
+          <p class="footer-tagline" data-fr="Au-delà de chaque destination." data-en="Beyond Every Destination.">Au-delà de chaque destination.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
+          <ul>
+            <li><a href="#home"     data-fr="Accueil"      data-en="Home">Accueil</a></li>
+            <li><a href="#gallery"  data-fr="Notre Flotte" data-en="Our Fleet">Notre Flotte</a></li>
+            <li><a href="#about"    data-fr="À propos"     data-en="About">À propos</a></li>
+            <li><a href="#services" data-fr="Services"     data-en="Services">Services</a></li>
+            <li><a href="#contact"  data-fr="Contact"      data-en="Contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-fr="Services" data-en="Services">Services</h4>
+          <ul>
+            <li><span data-fr="Transport Routier" data-en="Road Transport">Transport Routier</span></li>
+            <li><span data-fr="Logistique" data-en="Logistics">Logistique</span></li>
+            <li><span data-fr="Distribution" data-en="Distribution">Distribution</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-fr="Contact" data-en="Contact">Contact</h4>
+          <ul>
+            <li><a href="tel:+15146198155">+1 (514) 619-8155</a></li>
+            <li><a href="mailto:darkey7@outlook.com">darkey7@outlook.com</a></li>
+            <li>Montréal, QC, Canada</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 <span data-fr="Groupe X-Zone Transport et Logistique Inc. — Tous droits réservés." data-en="X-Zone Transport and Logistic Group Inc. — All rights reserved.">Groupe X-Zone Transport et Logistique Inc. — Tous droits réservés.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
