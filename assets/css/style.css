@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    X-ZONE TRANSPORT — style.css
-   Theme: Dark / Red / White
+   Theme: Dark / Red / White, with light-mode support
 ════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -25,6 +25,50 @@
   --radius:     8px;
   --radius-sm:  4px;
   --transition: all 0.3s ease;
+
+  /* Theme-aware UI tokens (dark-mode values; overridden below for light) */
+  --border-subtle:      rgba(255,255,255,0.07);
+  --surface-tint:        rgba(255,255,255,0.04);
+  --surface-tint-2:      rgba(255,255,255,0.1);
+  --text-muted:          rgba(255,255,255,0.65);
+  --text-faint:          rgba(255,255,255,0.4);
+  --text-faintest:       rgba(255,255,255,0.25);
+  --text-secondary:      rgba(255,255,255,0.6);
+  --navbar-scrolled-bg:  rgba(10,10,10,0.97);
+  --outline-border:      rgba(255,255,255,0.35);
+  --outline-hover-bg:    rgba(255,255,255,0.07);
+}
+
+/* ─── Light theme override ──────────────────────────────────────
+   Applied when <html data-theme="light">. The hero banner and any
+   text overlaid directly on photos intentionally stay dark/white
+   in both themes (see literal #fff uses below) since they sit on
+   a fixed dark photo treatment, not page chrome.
+─────────────────────────────────────────────────────────────── */
+:root[data-theme="light"] {
+  --black:      #FFFFFF;
+  --dark:       #FFFFFF;
+  --dark2:      #F4F5F7;
+  --dark3:      #FFFFFF;
+  --gray:       #E4E5E8;
+  --gray-mid:   #6B6B70;
+  --gray-lt:    #55555C;
+  --white:      #121214;
+  --off-white:  #0A0A0A;
+
+  --shadow:     0 8px 28px rgba(20,20,23,0.10);
+  --shadow-red: 0 8px 28px rgba(227,30,36,0.18);
+
+  --border-subtle:      rgba(10,10,15,0.1);
+  --surface-tint:        rgba(10,10,15,0.035);
+  --surface-tint-2:      rgba(10,10,15,0.14);
+  --text-muted:          rgba(10,10,15,0.68);
+  --text-faint:          rgba(10,10,15,0.45);
+  --text-faintest:       rgba(10,10,15,0.28);
+  --text-secondary:      rgba(10,10,15,0.62);
+  --navbar-scrolled-bg:  rgba(255,255,255,0.92);
+  --outline-border:      rgba(10,10,15,0.3);
+  --outline-hover-bg:    rgba(10,10,15,0.06);
 }
 
 /* ─── Reset ─────────────────────────────────────────────────── */
@@ -36,6 +80,7 @@ body {
   color: var(--white);
   overflow-x: hidden;
   line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: inherit; }
@@ -97,7 +142,7 @@ button { cursor: pointer; }
 }
 .btn-red {
   background: var(--red);
-  color: var(--white);
+  color: #fff;
   border-color: var(--red);
 }
 .btn-red:hover {
@@ -109,11 +154,11 @@ button { cursor: pointer; }
 .btn-outline {
   background: transparent;
   color: var(--white);
-  border-color: rgba(255,255,255,0.35);
+  border-color: var(--outline-border);
 }
 .btn-outline:hover {
   border-color: var(--white);
-  background: rgba(255,255,255,0.07);
+  background: var(--outline-hover-bg);
   transform: translateY(-2px);
 }
 
@@ -129,7 +174,7 @@ button { cursor: pointer; }
   transition: var(--transition);
 }
 #navbar.scrolled {
-  background: rgba(10, 10, 10, 0.97);
+  background: var(--navbar-scrolled-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 12px 0;
@@ -144,12 +189,16 @@ button { cursor: pointer; }
   gap: 32px;
 }
 .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-head);
   font-weight: 900;
   font-size: 1.55rem;
   letter-spacing: -1px;
   flex-shrink: 0;
 }
+.logo-leaf { color: var(--red); font-size: 0.85em; }
 .logo-x    { color: var(--red); }
 .logo-zone { color: var(--white); }
 
@@ -165,7 +214,7 @@ button { cursor: pointer; }
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
+  color: var(--text-muted);
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   transition: var(--transition);
@@ -186,12 +235,31 @@ button { cursor: pointer; }
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-faint);
   padding: 4px;
   transition: var(--transition);
 }
 .lang-btn.active, .lang-btn:hover { color: var(--red); }
-.lang-sep { color: rgba(255,255,255,0.25); font-size: 0.7rem; }
+.lang-sep { color: var(--text-faintest); font-size: 0.7rem; }
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--outline-border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 0.82rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
 
 .hamburger {
   display: none;
@@ -222,6 +290,9 @@ button { cursor: pointer; }
 
 /* ═══════════════════════════════════════════════════════════════
    HERO
+   Intentionally kept dark/photo-styled in both themes — a hero
+   banner over a truck photo needs its own fixed dark scrim and
+   white text regardless of the site-wide light/dark toggle.
 ════════════════════════════════════════════════════════════════ */
 .hero {
   position: relative;
@@ -232,7 +303,7 @@ button { cursor: pointer; }
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background-color: var(--black);
+  background-color: #0A0A0A;
   /* Replace with a real truck photo for best impact */
   background-image: url('https://images.unsplash.com/photo-1766785368863-f2188a8c8b32?w=1920&q=85&auto=format&fit=crop');
   background-size: cover;
@@ -266,7 +337,7 @@ button { cursor: pointer; }
   color: var(--red);
   text-shadow: 0 0 60px rgba(227,30,36,0.5);
 }
-.hero-zone { color: var(--white); }
+.hero-zone { color: #fff; }
 
 .hero-company {
   font-family: var(--font-head);
@@ -283,7 +354,7 @@ button { cursor: pointer; }
   font-size: clamp(1.3rem, 3.5vw, 2.1rem);
   font-weight: 300;
   font-style: italic;
-  color: var(--white);
+  color: #fff;
   margin-bottom: 36px;
 }
 .hero-badges {
@@ -380,14 +451,14 @@ button { cursor: pointer; }
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: var(--white);
+  color: #fff;
 }
 .slider-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   background: rgba(227,30,36,0.9);
-  color: var(--white);
+  color: #fff;
   border: none;
   width: 50px;
   height: 50px;
@@ -417,7 +488,7 @@ button { cursor: pointer; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.25);
+  background: var(--text-faintest);
   border: none;
   transition: var(--transition);
 }
@@ -515,7 +586,7 @@ button { cursor: pointer; }
   font-family: var(--font-head);
   font-size: 2.4rem;
   font-weight: 900;
-  color: var(--white);
+  color: #fff;
   line-height: 1;
 }
 .about-badge strong {
@@ -523,7 +594,7 @@ button { cursor: pointer; }
   font-family: var(--font-head);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--white);
+  color: #fff;
   letter-spacing: 0.5px;
 }
 .about-badge span {
@@ -549,7 +620,7 @@ button { cursor: pointer; }
 }
 .service-card {
   background: var(--dark3);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   padding: 44px 32px;
   text-align: left;
@@ -592,7 +663,7 @@ button { cursor: pointer; }
 }
 .service-card.featured .service-icon {
   background: rgba(255,255,255,0.18);
-  color: var(--white);
+  color: #fff;
 }
 .service-card h3 {
   font-family: var(--font-head);
@@ -601,10 +672,11 @@ button { cursor: pointer; }
   margin-bottom: 14px;
   color: var(--white);
 }
+.service-card.featured h3 { color: #fff; }
 .service-card p {
   font-size: 0.9rem;
   line-height: 1.75;
-  color: rgba(255,255,255,0.6);
+  color: var(--text-secondary);
 }
 .service-card.featured p { color: rgba(255,255,255,0.88); }
 
@@ -625,7 +697,7 @@ button { cursor: pointer; }
 }
 .why-card {
   padding: 44px 24px 36px;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   transition: var(--transition);
 }
@@ -690,7 +762,7 @@ button { cursor: pointer; }
   backface-visibility: hidden;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid var(--border-subtle);
 }
 .team-card-front { background: var(--dark3); }
 .team-card-front img {
@@ -710,12 +782,12 @@ button { cursor: pointer; }
 .team-front-caption h3 {
   font-family: var(--font-head);
   font-size: 1.05rem;
-  color: var(--white);
+  color: #fff;
   margin-bottom: 2px;
 }
 .team-front-caption p {
   font-size: 0.8rem;
-  color: var(--gray-lt);
+  color: rgba(255,255,255,0.75);
 }
 .team-flip-hint {
   position: absolute;
@@ -723,7 +795,7 @@ button { cursor: pointer; }
   width: 32px; height: 32px;
   border-radius: 50%;
   background: rgba(227,30,36,0.9);
-  color: var(--white);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -742,7 +814,7 @@ button { cursor: pointer; }
 .team-card-back h3 {
   font-family: var(--font-head);
   font-size: 1.1rem;
-  color: var(--white);
+  color: #fff;
 }
 .team-card-back .team-role {
   font-size: 0.78rem;
@@ -756,7 +828,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: var(--white);
+  color: #fff;
   background: rgba(0,0,0,0.2);
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -790,7 +862,7 @@ button { cursor: pointer; }
   gap: 20px;
   padding: 22px 24px;
   background: var(--dark3);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   transition: var(--transition);
 }
@@ -807,7 +879,7 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
-  color: var(--white);
+  color: #fff;
   flex-shrink: 0;
 }
 .contact-card h4 {
@@ -830,7 +902,7 @@ button { cursor: pointer; }
 /* Form */
 .contact-form-box {
   background: var(--dark3);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   padding: 44px 40px;
 }
@@ -862,8 +934,8 @@ button { cursor: pointer; }
 }
 .form-group input,
 .form-group textarea {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-tint-2);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
   color: var(--white);
@@ -895,7 +967,7 @@ button { cursor: pointer; }
 ════════════════════════════════════════════════════════════════ */
 footer {
   background: var(--black);
-  border-top: 1px solid rgba(255,255,255,0.07);
+  border-top: 1px solid var(--border-subtle);
   padding: 64px 0 28px;
 }
 .footer-grid {
@@ -905,6 +977,9 @@ footer {
   margin-bottom: 48px;
 }
 .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-head);
   font-weight: 900;
   font-size: 2rem;
@@ -927,7 +1002,7 @@ footer {
 .footer-social a {
   width: 36px;
   height: 36px;
-  background: rgba(255,255,255,0.07);
+  background: var(--border-subtle);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -936,7 +1011,7 @@ footer {
   font-size: 0.82rem;
   transition: var(--transition);
 }
-.footer-social a:hover { background: var(--red); color: var(--white); }
+.footer-social a:hover { background: var(--red); color: #fff; }
 
 footer h4 {
   font-family: var(--font-head);
@@ -958,7 +1033,7 @@ footer ul li a:hover { color: var(--red); }
 footer ul li { color: var(--gray-lt); font-size: 0.875rem; }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.07);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 24px;
   text-align: center;
   font-size: 0.78rem;

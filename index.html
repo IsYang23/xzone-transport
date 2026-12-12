@@ -8,6 +8,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('xzone-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -17,7 +26,8 @@
   <nav id="navbar">
     <div class="nav-container">
       <a href="#home" class="nav-logo">
-        <span class="logo-x">X</span><span class="logo-zone">ZONE</span>
+        <i class="fa-brands fa-canadian-maple-leaf logo-leaf" aria-hidden="true"></i>
+        <span class="logo-x">X</span><span class="logo-zone">-ZONE</span>
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#home"     class="nav-link" data-fr="Accueil"      data-en="Home">Accueil</a></li>
@@ -33,6 +43,9 @@
           <span class="lang-sep">|</span>
           <button id="lang-en" class="lang-btn"        onclick="setLanguage('en')">EN</button>
         </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Basculer le mode clair/sombre">
+          <i class="fas fa-moon"></i>
+        </button>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <i class="fas fa-bars"></i>
         </button>
@@ -483,7 +496,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo"><span class="logo-x">X</span><span class="logo-zone">ZONE</span></div>
+          <div class="footer-logo"><i class="fa-brands fa-canadian-maple-leaf logo-leaf" aria-hidden="true"></i><span class="logo-x">X</span><span class="logo-zone">-ZONE</span></div>
           <p class="footer-company-name" data-fr="Groupe X-Zone Transport et Logistique Inc." data-en="X-Zone Transport and Logistic Group Inc.">Groupe X-Zone Transport et Logistique Inc.</p>
           <p class="footer-tagline" data-fr="Au-delà de chaque destination." data-en="Beyond Every Destination.">Au-delà de chaque destination.</p>
           <div class="footer-social">

@@ -164,6 +164,32 @@ function initAnimations() {
 }
 
 
+// ─── THEME TOGGLE (light / dark) ─────────────────────────────
+function initThemeToggle() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const icon = btn.querySelector('i');
+
+  const syncIcon = () => {
+    icon.className = root.getAttribute('data-theme') === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+  };
+  syncIcon();
+
+  btn.addEventListener('click', () => {
+    const goingLight = root.getAttribute('data-theme') !== 'light';
+    if (goingLight) {
+      root.setAttribute('data-theme', 'light');
+      localStorage.setItem('xzone-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('xzone-theme', 'dark');
+    }
+    syncIcon();
+  });
+}
+
+
 // ─── TEAM CARDS (flip on hover or click) ─────────────────────
 function initTeamCards() {
   const cards = document.querySelectorAll('.team-card');
@@ -223,6 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlider();
   initNavbar();
   initAnimations();
+  initThemeToggle();
   initTeamCards();
   initContactForm();
 });
