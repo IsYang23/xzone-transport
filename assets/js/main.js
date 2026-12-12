@@ -147,7 +147,7 @@ function initNavbar() {
 // ─── SCROLL ANIMATIONS ───────────────────────────────────────
 function initAnimations() {
   const targets = document.querySelectorAll(
-    '.service-card, .why-card, .contact-card, .feature-item, .about-img-wrap'
+    '.service-card, .why-card, .team-card, .contact-card, .feature-item, .about-img-wrap'
   );
   targets.forEach(el => el.classList.add('anim-fade'));
 
@@ -161,6 +161,30 @@ function initAnimations() {
   }, { threshold: 0.12 });
 
   targets.forEach(el => observer.observe(el));
+}
+
+
+// ─── TEAM CARDS (flip on hover or click) ─────────────────────
+function initTeamCards() {
+  const cards = document.querySelectorAll('.team-card');
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const alreadyFlipped = card.classList.contains('flipped');
+      cards.forEach(c => c.classList.remove('flipped'));
+      if (!alreadyFlipped) card.classList.add('flipped');
+    });
+    card.querySelectorAll('.team-contact-link').forEach(link => {
+      link.addEventListener('click', e => e.stopPropagation());
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.team-card')) {
+      cards.forEach(c => c.classList.remove('flipped'));
+    }
+  });
 }
 
 
@@ -199,5 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlider();
   initNavbar();
   initAnimations();
+  initTeamCards();
   initContactForm();
 });
